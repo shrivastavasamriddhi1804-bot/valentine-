@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine For My Love 🤍</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background: linear-gradient(135deg,#ffd6e8,#ff9ecb,#ff6f91);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#fff;
+}
+
+/* Floating Emojis */
+.emoji{
+position:absolute;
+font-size:22px;
+animation: floatUp 10s linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh); opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* Screens */
+.screen{
+position:absolute;
+width:100%;
+padding:25px;
+transition:0.8s ease;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:translateY(20px);
+}
+
+h1{
+font-size:28px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+p{
+font-size:15px;
+line-height:1.6;
+margin-bottom:25px;
+}
+
+/* Buttons */
+button{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+font-size:14px;
+cursor:pointer;
+margin:8px;
+transition:0.4s ease;
+background:white;
+color:#ff4f87;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* Popup */
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+pointer-events:none;
+transition:0.5s ease;
+}
+
+.modal.active{
+opacity:1;
+pointer-events:auto;
+}
+
+.modal-content{
+background:linear-gradient(135deg,#ffb6d9,#ff6f91);
+padding:25px;
+border-radius:20px;
+width:90%;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+.gif{
+width:100%;
+border-radius:15px;
+margin:15px 0;
+}
+
+.heavy-hearts{
+position:absolute;
+font-size:28px;
+animation:floatUp 5s linear infinite;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Emojis -->
+<script>
+const emojis=["💗","🌹","❤️","💖","🌷","💞"];
+for(let i=0;i<30;i++){
+let span=document.createElement("span");
+span.className="emoji";
+span.style.left=Math.random()*100+"%";
+span.style.animationDuration=(6+Math.random()*6)+"s";
+span.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+document.body.appendChild(span);
+}
+</script>
+
+<!-- Landing Screen -->
+<div id="landing" class="screen">
+<h1>HAPPY VALENTINE’S DAY, MY LOVE 🤍</h1>
+<p>Even with miles between us, my heart knows where it belongs.</p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+<br>
+<button onclick="goNext()">Tap here 💗</button>
+
+<p id="afterSong" style="margin-top:20px;font-size:13px;"></p>
+
+<audio id="bgMusic">
+  <source src="humsafar.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- Love Message Screen -->
+<div id="messageScreen" class="screen hidden">
+<p>
+I know bubu I'm not perfect not good enough but I'll try my best bubu. 
+U knw every day apart is a reminder that something beautiful waits for us.  
+I am grateful for every call, every message, every little effort we especially you make to stay connected.  
+You are not just my love — you are my comfort, my safe place, my future.
+</p>
+
+<h2 style="font-weight:bold;margin-bottom:25px;">
+I choose you — today, tomorrow, and always.
+</h2>
+
+<h3 style="margin-bottom:15px;">Will you be my Valentine? 🌹</h3>
+
+<button onclick="openModal()">YES 💖</button>
+<button onclick="openModal()">ALWAYS 💍</button>
+</div>
+
+<!-- Final Popup -->
+<div id="finalModal" class="modal">
+<div class="modal-content">
+<h2 style="font-weight:bold;">I LOVE YOU BUBU 🌷</h2>
+
+<img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+<audio id="voiceNote" controls preload="auto" style="width:100%; margin-top:10px;">
+  <source src="voicenote.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+</div>
+
+<script>
+function goNext(){
+document.getElementById("landing").classList.add("hidden");
+document.getElementById("messageScreen").classList.remove("hidden");
+}
+
+function playMusic(){
+let music=document.getElementById("bgMusic");
+music.play();
+
+music.onended=function(){
+document.getElementById("afterSong").innerHTML=
+"WHENEVER I LISTEN THIS AHHH MAI KHO JAATI HU KAHI LIKE DHEERE DHEERE TU MERE LAFZON ME AAYA HAI IT TOTALLY DEFINES USS";
+}
+}
+
+function openModal(){
+document.getElementById("finalModal").classList.add("active");
+
+/* Heavy floating hearts */
+for(let i=0;i<40;i++){
+let heart=document.createElement("span");
+heart.className="heavy-hearts";
+heart.style.left=Math.random()*100+"%";
+heart.innerText="❤️";
+document.body.appendChild(heart);
+}
+}
+</script>
+
+</body>
+</html>
